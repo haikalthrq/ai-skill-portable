@@ -61,6 +61,11 @@ class ClaudePortTests(unittest.TestCase):
         text = (self.out / 'skills/handoff/SKILL.md').read_text(encoding='utf-8')
         self.assertRegex(text, r'(?m)^disable-model-invocation: true$')
 
+    def test_claude_auto_invoke_skills_drop_invocation_flag(self):
+        for name in sorted(claude_port.CLAUDE_AUTO_INVOKE):
+            text = (self.out / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
+            self.assertNotIn('disable-model-invocation', text, name)
+
     def test_platform_paths_are_rewritten(self):
         for path in (self.out / 'skills').rglob('*.md'):
             text = path.read_text(encoding='utf-8')

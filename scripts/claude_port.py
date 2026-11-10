@@ -21,6 +21,8 @@ from common import sha
 REPO = Path(__file__).resolve().parents[1]
 STRICT_KEYS = ('license', 'compatibility', 'allowed-tools')
 CODE_KEYS = ('disable-model-invocation', 'argument-hint')  # Claude Code only
+# Manual-only in Codex/OpenCode, but Claude may pick these from their (already narrow) descriptions.
+CLAUDE_AUTO_INVOKE = {'grill-with-docs', 'wayfinder'}
 DROP_FILES = {'agents/openai.yaml'}  # Codex UI metadata
 PLATFORM = re.compile(r'codex|opencode|antigravity|gemini|spawn_agent|apply_patch|update_plan|'
                       r'request_user_input|\$ponytail:|active-skill-base|~/\.agents/', re.I)
@@ -140,7 +142,10 @@ def convert(files, strict):
     body = text[match.end():]
     if platform_text:
         body = '\n' + NOTE + ('' if body.startswith('\n') else '\n') + body
-    out['SKILL.md'] = (frontmatter(parse(match.group(1)), strict) + body).encode('utf-8')
+    meta = parse(match.group(1))
+    if str(meta.get('name', '')).strip() in CLAUDE_AUTO_INVOKE:
+        meta.pop('disable-model-invocation', None)
+    out['SKILL.md'] = (frontmatter(meta, strict) + body).encode('utf-8')
     return out
 
 
