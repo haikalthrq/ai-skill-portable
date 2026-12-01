@@ -53,7 +53,7 @@ Run this again if Codex was installed after migration. Preserve installed skills
 
 Bootstrap registers the captured Ponytail marketplace in the target Codex main config, preserving other entries. MCP connections and model preferences live in `~/.codex/portable.config.toml`, selected by `codex -p portable`. Keep the user's main config and default profile intact.
 
-Restore deploys all 44 Antigravity core skills under `~/.gemini/config/skills/<skill>/SKILL.md` as physical files and directories, with scripts and references. This rule applies on every OS; Windows Antigravity's scanner does not follow junctions/reparse points. The normal restore journal covers these copies and their rollback. Retired `caveman`, `officecli` and `graphify` content is excluded from the snapshot; existing unrelated user files are not deleted.
+Restore deploys all 50 Antigravity skills (44 core + 6 Ponytail) under `~/.gemini/config/skills/<skill>/SKILL.md` as physical files and directories, with scripts and references, plus `~/.gemini/GEMINI.md`, ECC Memory Vault lifecycle hooks (`~/.gemini/config/hooks.json` + `~/.gemini/config/hooks/ecc-vault-hook.mjs`), and `~/.gemini/config/portable.mcp_config.json`. Restore also writes `~/.claude/hooks/ecc-vault-hook.mjs` and `~/.claude/portable.hooks.json` for Claude Code. This rule applies on every OS; Windows Antigravity's scanner does not follow junctions/reparse points. The normal restore journal covers these copies and their rollback. Retired `caveman`, `officecli` and `graphify` content is excluded from the snapshot; existing unrelated user files are not deleted.
 
 ## 5. Set PATH, browser dependencies and credentials
 

@@ -8,6 +8,12 @@ from common import link, private_path, sha, render
 
 ROOT = '.gemini/config/skills'
 DEPRECATED = {'caveman', 'officecli', 'graphify'}
+CONFIG_FILES = (
+    '.gemini/GEMINI.md',
+    '.gemini/config/hooks.json',
+    '.gemini/config/hooks/ecc-vault-hook.mjs',
+    '.gemini/config/portable.mcp_config.json',
+)
 
 def scalar(value):
     """Read the required YAML string fields; reject unsupported or ambiguous values."""
@@ -78,9 +84,10 @@ def materialize_snapshot(files, blobs, definitions, aliases):
     for definition in definitions:
         path = definition['path']
         name = definition['name']
-        if name in DEPRECATED or name.startswith('ponytail'):
+        if name in DEPRECATED:
             continue
-        if path.startswith(('.agents/skills/', '.config/opencode/skills/', '.opencode/skills/')):
+        if path.startswith(('.agents/skills/', '.config/opencode/skills/', '.opencode/skills/',
+                            '.local/share/ponytail/skills/', '.codex/skills/')):
             sources.setdefault(name, definition['canonical'].rsplit('/', 1)[0])
     for name, source in sorted(sources.items()):
         destination = ROOT + '/' + name
@@ -132,6 +139,16 @@ def verify_antigravity(manifest, home, data):
                         raise ValueError('skill files differ from the snapshot')
         except (OSError, ValueError):
             errors.append(name + ': missing, modified or non-physical skill tree')
+    for relative in CONFIG_FILES:
+        if relative not in data:
+            continue
+        path = home / relative
+        try:
+            private_path(home, path.parent)
+            if link(path) or not path.is_file() or sha(path.read_bytes()) != sha(render(data[relative], home, relative)):
+                raise ValueError('config/hook file differs from snapshot')
+        except (OSError, ValueError):
+            errors.append(relative + ': missing, modified or redirected')
     return {'ok': not errors, 'expected_skills': metadata['expected_skills'],
-            'physical_skills_verified': metadata['expected_skills'] - len(errors),
+            'physical_skills_verified': metadata['expected_skills'] - sum(1 for e in errors if not e.startswith('.gemini/')),
             'errors': errors, 'native_routing_tested': False}

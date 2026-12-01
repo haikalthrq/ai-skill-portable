@@ -180,6 +180,38 @@ class AntigravityTests(unittest.TestCase):
             self.assertFalse(frontmatter(text, 'sample'), extra)
         self.assertTrue(frontmatter('---\nname: sample\ndescription: >\n  A folded description\nlicense: MIT\n---\nBody', 'sample'))
 
+    def test_materialize_includes_ponytail_and_verifies_config_hooks(self):
+        self.definitions.append({
+            'name': 'ponytail',
+            'path': '.local/share/ponytail/skills/ponytail/SKILL.md',
+            'canonical': '.local/share/ponytail/skills/ponytail/SKILL.md',
+            'alias': False,
+        })
+        self.add('.local/share/ponytail/skills/ponytail/SKILL.md', b'---\nname: ponytail\ndescription: >\n  Lazy senior dev mode.\n---\n# Ponytail\n')
+        self.add('.gemini/GEMINI.md', b'# Rules\n')
+        self.add('.gemini/config/hooks.json', b'{"ecc-memory-vault":{"enabled":true}}\n')
+        self.add('.gemini/config/hooks/ecc-vault-hook.mjs', b'console.log("{}");\n')
+        self.add('.gemini/config/portable.mcp_config.json', b'{"mcpServers":{}}\n')
+        manifest, data = self.publish()
+        self.assertEqual(manifest['antigravity']['skills'], ['ponytail', 'sample'])
+        restore(self.repo, self.home, apply=True)
+        self.assertTrue(verify_antigravity(manifest, self.home, data)['ok'])
+        (self.home / '.gemini/config/hooks.json').write_text('{}')
+        res = verify_antigravity(manifest, self.home, data)
+        self.assertFalse(res['ok'])
+        self.assertTrue(any('.gemini/config/hooks.json' in e for e in res['errors']))
+
+    def test_published_snapshot_has_50_antigravity_skills_and_hooks(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        manifest, data = load_snapshot(repo_root)
+        agy = manifest['antigravity']
+        self.assertEqual(agy['expected_skills'], 50)
+        for p in ('ponytail', 'ponytail-audit', 'ponytail-debt', 'ponytail-gain', 'ponytail-help', 'ponytail-review'):
+            self.assertIn(p, agy['skills'])
+        for cfg in ('.gemini/GEMINI.md', '.gemini/config/hooks.json', '.gemini/config/hooks/ecc-vault-hook.mjs',
+                    '.gemini/config/portable.mcp_config.json', '.claude/hooks/ecc-vault-hook.mjs', '.claude/portable.hooks.json'):
+            self.assertIn(cfg, data)
+
 
 if __name__ == '__main__':
     unittest.main()

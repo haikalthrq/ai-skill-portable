@@ -1,6 +1,6 @@
 {
   "schema": "opencode-portable/v1",
-  "created_utc": "2026-11-04T08:01:32.428743+00:00",
+  "created_utc": "2026-12-01T05:33:20.867135+00:00",
   "source_platform": "posix",
   "opencode_version": "1.18.35",
   "expected_discovery_count": 51,
@@ -17,7 +17,7 @@
     },
     {
       "name": "agent-desktop",
-      "description": "Operate desktop applications on macOS, Windows and Linux through native accessibility trees, using the agent-desktop CLI. Use when an AI agent must see or act on a desktop GUI: click buttons, fill forms, read UI state, navigate menus, toggle checkboxes, scroll, drag, type text, press shortcuts, take screenshots, manage windows, use the clipboard, launch or close apps, read notifications. Triggers on: \"click button\", \"fill form\", \"open app\", \"read UI\", \"computer use\", \"operate desktop\", \"accessibility tree\", \"snapshot app\", \"type into field\", \"navigate menu\", \"toggle checkbox\", \"take screenshot\", \"desktop automation\", \"agent-desktop\", or any desktop GUI task on macOS, Windows or Linux.\n",
+      "description": "Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. Use for desktop GUI tasks: observe controls, click, edit fields, navigate menus, manage windows, launch apps, or read notifications.",
       "builtin": false,
       "definition_candidates": [
         ".agents/skills/agent-desktop/SKILL.md",
@@ -1232,6 +1232,42 @@
       "alias": false
     },
     {
+      "name": "ponytail",
+      "path": ".gemini/config/skills/ponytail/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ponytail-audit",
+      "path": ".gemini/config/skills/ponytail-audit/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail-audit/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ponytail-debt",
+      "path": ".gemini/config/skills/ponytail-debt/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail-debt/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ponytail-gain",
+      "path": ".gemini/config/skills/ponytail-gain/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail-gain/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ponytail-help",
+      "path": ".gemini/config/skills/ponytail-help/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail-help/SKILL.md",
+      "alias": false
+    },
+    {
+      "name": "ponytail-review",
+      "path": ".gemini/config/skills/ponytail-review/SKILL.md",
+      "canonical": ".gemini/config/skills/ponytail-review/SKILL.md",
+      "alias": false
+    },
+    {
       "name": "prototype",
       "path": ".gemini/config/skills/prototype/SKILL.md",
       "canonical": ".gemini/config/skills/prototype/SKILL.md",
@@ -1531,19 +1567,19 @@
     },
     {
       "path": ".agents/skills/agent-browser/SKILL.md",
-      "blob": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "sha256": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "source_sha256": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "bytes": 3381,
+      "blob": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "sha256": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "source_sha256": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "bytes": 3418,
       "executable": false,
       "transforms": []
     },
     {
       "path": ".agents/skills/agent-browser/references/preserved-discovery.md",
-      "blob": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "sha256": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "source_sha256": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "bytes": 5894,
+      "blob": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "sha256": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "source_sha256": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "bytes": 3306,
       "executable": false,
       "transforms": []
     },
@@ -1558,46 +1594,10 @@
     },
     {
       "path": ".agents/skills/agent-desktop/SKILL.md",
-      "blob": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "sha256": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "source_sha256": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "bytes": 6979,
-      "executable": false,
-      "transforms": []
-    },
-    {
-      "path": ".agents/skills/agent-desktop/references/commands-interaction.md",
-      "blob": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "sha256": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "source_sha256": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "bytes": 18988,
-      "executable": false,
-      "transforms": []
-    },
-    {
-      "path": ".agents/skills/agent-desktop/references/commands-observation.md",
-      "blob": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "sha256": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "source_sha256": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "bytes": 11473,
-      "executable": false,
-      "transforms": []
-    },
-    {
-      "path": ".agents/skills/agent-desktop/references/commands-system.md",
-      "blob": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "sha256": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "source_sha256": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "bytes": 22503,
-      "executable": false,
-      "transforms": []
-    },
-    {
-      "path": ".agents/skills/agent-desktop/references/workflows.md",
-      "blob": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "sha256": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "source_sha256": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "bytes": 9078,
+      "blob": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "sha256": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "source_sha256": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "bytes": 16093,
       "executable": false,
       "transforms": []
     },
@@ -2969,6 +2969,26 @@
       "executable": false,
       "transforms": [
         "retired-tool-removed"
+      ]
+    },
+    {
+      "path": ".claude/hooks/ecc-vault-hook.mjs",
+      "blob": "44b63bc969315bbe7418307da24037f2065b56654a6a035e5761653abce5bd2f",
+      "sha256": "44b63bc969315bbe7418307da24037f2065b56654a6a035e5761653abce5bd2f",
+      "source_sha256": "44b63bc969315bbe7418307da24037f2065b56654a6a035e5761653abce5bd2f",
+      "bytes": 6800,
+      "executable": true,
+      "transforms": []
+    },
+    {
+      "path": ".claude/portable.hooks.json",
+      "blob": "b9836bae9e62a49d3d7db218c0ec737a47f0480f33ddbad54237e50735da4343",
+      "sha256": "b9836bae9e62a49d3d7db218c0ec737a47f0480f33ddbad54237e50735da4343",
+      "source_sha256": "b9836bae9e62a49d3d7db218c0ec737a47f0480f33ddbad54237e50735da4343",
+      "bytes": 513,
+      "executable": false,
+      "transforms": [
+        "home-rebase"
       ]
     },
     {
@@ -4592,19 +4612,51 @@
     },
     {
       "path": ".gemini/GEMINI.md",
-      "blob": "2869d782e58a109fd200ee16c61157ad81c6e428b4ca0ec00ae86968a9ea1ea8",
-      "sha256": "2869d782e58a109fd200ee16c61157ad81c6e428b4ca0ec00ae86968a9ea1ea8",
-      "source_sha256": "2869d782e58a109fd200ee16c61157ad81c6e428b4ca0ec00ae86968a9ea1ea8",
-      "bytes": 1214,
+      "blob": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
+      "sha256": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
+      "source_sha256": "a9961fcc42804caabfabcbbdaefecfbba7fe1deb4693dcaf77120d3a24dc1ec2",
+      "bytes": 1474,
       "executable": false,
       "transforms": []
     },
     {
+      "path": ".gemini/config/hooks.json",
+      "blob": "52ebfa8f55ab255fc0b364b2d275d72da835994bbf7ed405a1b749906ad3187a",
+      "sha256": "52ebfa8f55ab255fc0b364b2d275d72da835994bbf7ed405a1b749906ad3187a",
+      "source_sha256": "52ebfa8f55ab255fc0b364b2d275d72da835994bbf7ed405a1b749906ad3187a",
+      "bytes": 429,
+      "executable": false,
+      "transforms": [
+        "home-rebase"
+      ]
+    },
+    {
+      "path": ".gemini/config/hooks/ecc-vault-hook.mjs",
+      "blob": "68354190fda714122fb3e0a356db920179961f1bb848e1cacebd6827d444dab9",
+      "sha256": "68354190fda714122fb3e0a356db920179961f1bb848e1cacebd6827d444dab9",
+      "source_sha256": "68354190fda714122fb3e0a356db920179961f1bb848e1cacebd6827d444dab9",
+      "bytes": 7920,
+      "executable": true,
+      "transforms": []
+    },
+    {
+      "path": ".gemini/config/portable.mcp_config.json",
+      "blob": "f901b89b0df020b5df3b3a5ba236d875bbdf1261d5a3f583f5776e493c2cb992",
+      "sha256": "f901b89b0df020b5df3b3a5ba236d875bbdf1261d5a3f583f5776e493c2cb992",
+      "source_sha256": "f901b89b0df020b5df3b3a5ba236d875bbdf1261d5a3f583f5776e493c2cb992",
+      "bytes": 677,
+      "executable": false,
+      "transforms": [
+        "portable-mcp-command",
+        "sanitized-config"
+      ]
+    },
+    {
       "path": ".gemini/config/skills/agent-browser/SKILL.md",
-      "blob": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "sha256": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "source_sha256": "50d941f04cb69665343e1b91a51017ae930de80a674192aba4c4f26839c0b781",
-      "bytes": 3381,
+      "blob": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "sha256": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "source_sha256": "1255f3e7286637ad28c4c4042da9a8e37d09f4b43c7650505d1198f004d0ab9f",
+      "bytes": 3418,
       "executable": false,
       "transforms": [
         "antigravity-physical-copy"
@@ -4612,10 +4664,10 @@
     },
     {
       "path": ".gemini/config/skills/agent-browser/references/preserved-discovery.md",
-      "blob": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "sha256": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "source_sha256": "63b4bde0de19e9cb138ca7ec0be38c013b1006d83538f97b8c7e88fae24ae9f9",
-      "bytes": 5894,
+      "blob": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "sha256": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "source_sha256": "7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+      "bytes": 3306,
       "executable": false,
       "transforms": [
         "antigravity-physical-copy"
@@ -4634,54 +4686,10 @@
     },
     {
       "path": ".gemini/config/skills/agent-desktop/SKILL.md",
-      "blob": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "sha256": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "source_sha256": "941873a93fca670fc16362de192521f2b5ca27675fb55f18c2112cde86ca9089",
-      "bytes": 6979,
-      "executable": false,
-      "transforms": [
-        "antigravity-physical-copy"
-      ]
-    },
-    {
-      "path": ".gemini/config/skills/agent-desktop/references/commands-interaction.md",
-      "blob": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "sha256": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "source_sha256": "97f7623630b815534909bd99b20851928248c71ed7835e1803ef450025ce8235",
-      "bytes": 18988,
-      "executable": false,
-      "transforms": [
-        "antigravity-physical-copy"
-      ]
-    },
-    {
-      "path": ".gemini/config/skills/agent-desktop/references/commands-observation.md",
-      "blob": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "sha256": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "source_sha256": "dce6dadad7d54ecde98f309df6842fa1982ee498e0e04171e142c6d0a3d100b7",
-      "bytes": 11473,
-      "executable": false,
-      "transforms": [
-        "antigravity-physical-copy"
-      ]
-    },
-    {
-      "path": ".gemini/config/skills/agent-desktop/references/commands-system.md",
-      "blob": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "sha256": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "source_sha256": "6a34c898c3923bf1a76bd3eafab314b64abbf9f0560f8e7e5276ef834876a7c1",
-      "bytes": 22503,
-      "executable": false,
-      "transforms": [
-        "antigravity-physical-copy"
-      ]
-    },
-    {
-      "path": ".gemini/config/skills/agent-desktop/references/workflows.md",
-      "blob": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "sha256": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "source_sha256": "9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1",
-      "bytes": 9078,
+      "blob": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "sha256": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "source_sha256": "6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a",
+      "bytes": 16093,
       "executable": false,
       "transforms": [
         "antigravity-physical-copy"
@@ -5246,6 +5254,72 @@
       "sha256": "6a3532136cf7f2a82dcfd8f7edd84787739749d8a9c1a8081534ee549d284de4",
       "source_sha256": "6a3532136cf7f2a82dcfd8f7edd84787739749d8a9c1a8081534ee549d284de4",
       "bytes": 4875,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail-audit/SKILL.md",
+      "blob": "2b3223a02c386d1263e1b08343cb8eb3a53e444cdafb1d79e26c8ec2a8fcad28",
+      "sha256": "2b3223a02c386d1263e1b08343cb8eb3a53e444cdafb1d79e26c8ec2a8fcad28",
+      "source_sha256": "2b3223a02c386d1263e1b08343cb8eb3a53e444cdafb1d79e26c8ec2a8fcad28",
+      "bytes": 5417,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail-debt/SKILL.md",
+      "blob": "b5ec2762f6ba8c4af9ea7173aa6c9f91b88655a25e43f9de0264f6ce8722b25f",
+      "sha256": "b5ec2762f6ba8c4af9ea7173aa6c9f91b88655a25e43f9de0264f6ce8722b25f",
+      "source_sha256": "b5ec2762f6ba8c4af9ea7173aa6c9f91b88655a25e43f9de0264f6ce8722b25f",
+      "bytes": 1769,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail-gain/SKILL.md",
+      "blob": "231034a896d6762e4b5c8468287083422c56b499119976ec9f76821f7d083090",
+      "sha256": "231034a896d6762e4b5c8468287083422c56b499119976ec9f76821f7d083090",
+      "source_sha256": "231034a896d6762e4b5c8468287083422c56b499119976ec9f76821f7d083090",
+      "bytes": 2164,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail-help/SKILL.md",
+      "blob": "86ab0ce0af70cbeeeef499d5c884873b393f87f86401dcc45553662ce2c1eff9",
+      "sha256": "86ab0ce0af70cbeeeef499d5c884873b393f87f86401dcc45553662ce2c1eff9",
+      "source_sha256": "86ab0ce0af70cbeeeef499d5c884873b393f87f86401dcc45553662ce2c1eff9",
+      "bytes": 3188,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail-review/SKILL.md",
+      "blob": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "sha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "source_sha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "bytes": 5143,
+      "executable": false,
+      "transforms": [
+        "antigravity-physical-copy"
+      ]
+    },
+    {
+      "path": ".gemini/config/skills/ponytail/SKILL.md",
+      "blob": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+      "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+      "source_sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+      "bytes": 3496,
       "executable": false,
       "transforms": [
         "antigravity-physical-copy"
@@ -7472,19 +7546,19 @@
     },
     {
       "path": ".local/share/codex-mcp/package-lock.json",
-      "blob": "082a56e0be551d9848f9079331eeea712286d8d2180050ee23317d51ad6e6e3c",
-      "sha256": "082a56e0be551d9848f9079331eeea712286d8d2180050ee23317d51ad6e6e3c",
-      "source_sha256": "082a56e0be551d9848f9079331eeea712286d8d2180050ee23317d51ad6e6e3c",
-      "bytes": 46724,
+      "blob": "1e4f5f8f895aec3833d14c9f1574570758ab28060cc6dea363014e6b5be2252e",
+      "sha256": "1e4f5f8f895aec3833d14c9f1574570758ab28060cc6dea363014e6b5be2252e",
+      "source_sha256": "1e4f5f8f895aec3833d14c9f1574570758ab28060cc6dea363014e6b5be2252e",
+      "bytes": 49690,
       "executable": false,
       "transforms": []
     },
     {
       "path": ".local/share/codex-mcp/package.json",
-      "blob": "aacab30280c3e0fa67d41b32ea5074964bfd36caba6a2ab62ea186946c1b916c",
-      "sha256": "aacab30280c3e0fa67d41b32ea5074964bfd36caba6a2ab62ea186946c1b916c",
-      "source_sha256": "aacab30280c3e0fa67d41b32ea5074964bfd36caba6a2ab62ea186946c1b916c",
-      "bytes": 98,
+      "blob": "7a00a5c822fab02d8b1325293cb6f37871d4f8dd92999db9ce98b5cd9e13a743",
+      "sha256": "7a00a5c822fab02d8b1325293cb6f37871d4f8dd92999db9ce98b5cd9e13a743",
+      "source_sha256": "7a00a5c822fab02d8b1325293cb6f37871d4f8dd92999db9ce98b5cd9e13a743",
+      "bytes": 143,
       "executable": false,
       "transforms": []
     },
@@ -12125,9 +12199,9 @@
     },
     {
       "path": ".local/share/ponytail/.codex-plugin/plugin.json",
-      "blob": "9fb17fcd69adcfde927a3c821c8735677e778e5bf6a2ede431e482ef1678dab6",
-      "sha256": "9fb17fcd69adcfde927a3c821c8735677e778e5bf6a2ede431e482ef1678dab6",
-      "source_sha256": "9fb17fcd69adcfde927a3c821c8735677e778e5bf6a2ede431e482ef1678dab6",
+      "blob": "303ccd35b858b17f4b33080f89a015b40b80629f2015f049902ffc5520aba434",
+      "sha256": "303ccd35b858b17f4b33080f89a015b40b80629f2015f049902ffc5520aba434",
+      "source_sha256": "303ccd35b858b17f4b33080f89a015b40b80629f2015f049902ffc5520aba434",
       "bytes": 1286,
       "executable": false,
       "transforms": []
@@ -12269,28 +12343,28 @@
     },
     {
       "path": ".local/share/ponytail/hooks/band/metrics.ts",
-      "blob": "332a2a56458e059f8d56d0a0388396a9b63ba5ded0c90d8788d235ac8c452a41",
-      "sha256": "332a2a56458e059f8d56d0a0388396a9b63ba5ded0c90d8788d235ac8c452a41",
-      "source_sha256": "332a2a56458e059f8d56d0a0388396a9b63ba5ded0c90d8788d235ac8c452a41",
-      "bytes": 15101,
+      "blob": "e3646320e409ec2a96212cd181c4b49e5a1cc77dbfda759927c7f4def5571587",
+      "sha256": "e3646320e409ec2a96212cd181c4b49e5a1cc77dbfda759927c7f4def5571587",
+      "source_sha256": "e3646320e409ec2a96212cd181c4b49e5a1cc77dbfda759927c7f4def5571587",
+      "bytes": 14738,
       "executable": false,
       "transforms": []
     },
     {
       "path": ".local/share/ponytail/hooks/band/register.tsx",
-      "blob": "b9580f464c70cc09901bf983a58370eed2de87d39aa336a88c5fccfd751a3c4d",
-      "sha256": "b9580f464c70cc09901bf983a58370eed2de87d39aa336a88c5fccfd751a3c4d",
-      "source_sha256": "b9580f464c70cc09901bf983a58370eed2de87d39aa336a88c5fccfd751a3c4d",
-      "bytes": 20549,
+      "blob": "9e4e2915495ef460fe5b313dcefefc30ac1c9351e025a84deb2c7578782f36cb",
+      "sha256": "9e4e2915495ef460fe5b313dcefefc30ac1c9351e025a84deb2c7578782f36cb",
+      "source_sha256": "9e4e2915495ef460fe5b313dcefefc30ac1c9351e025a84deb2c7578782f36cb",
+      "bytes": 21980,
       "executable": false,
       "transforms": []
     },
     {
       "path": ".local/share/ponytail/hooks/band/types.d.ts",
-      "blob": "b605a330639f508d044e01dd5e8ff7c3324f55790fe0514edc28c0ede0ebf09b",
-      "sha256": "b605a330639f508d044e01dd5e8ff7c3324f55790fe0514edc28c0ede0ebf09b",
-      "source_sha256": "b605a330639f508d044e01dd5e8ff7c3324f55790fe0514edc28c0ede0ebf09b",
-      "bytes": 682,
+      "blob": "970ccf48e1b970b64ba8b1259557e72c82aa6cd036e1ab9b97187cc57d544e5b",
+      "sha256": "970ccf48e1b970b64ba8b1259557e72c82aa6cd036e1ab9b97187cc57d544e5b",
+      "source_sha256": "970ccf48e1b970b64ba8b1259557e72c82aa6cd036e1ab9b97187cc57d544e5b",
+      "bytes": 640,
       "executable": false,
       "transforms": []
     },
@@ -12431,9 +12505,9 @@
     },
     {
       "path": ".local/share/ponytail/package.json",
-      "blob": "f062af314f6031fe88fcc63bdf1c42fbae9e4acb28b7ac94c1f8acc22d204562",
-      "sha256": "f062af314f6031fe88fcc63bdf1c42fbae9e4acb28b7ac94c1f8acc22d204562",
-      "source_sha256": "f062af314f6031fe88fcc63bdf1c42fbae9e4acb28b7ac94c1f8acc22d204562",
+      "blob": "797154b6e029a9a70816a4dc9b5618a18cfe07f1798041fc131f45974737a01b",
+      "sha256": "797154b6e029a9a70816a4dc9b5618a18cfe07f1798041fc131f45974737a01b",
+      "source_sha256": "797154b6e029a9a70816a4dc9b5618a18cfe07f1798041fc131f45974737a01b",
       "bytes": 1260,
       "executable": false,
       "transforms": []
@@ -14125,10 +14199,10 @@
   "dependencies": {
     "installed_tools": {
       "opencode-ai": "1.18.35",
-      "agent-browser": "0.38.2",
+      "agent-browser": "0.45.0",
       "ui-ux-pro-max-cli": "2.15.0",
       "ecc-universal": "2.2.3",
-      "agent-desktop": "1.1.0"
+      "agent-desktop": "1.4.0"
     },
     "vendored_ecc_dependencies": {
       "ajv": "8.20.0",
@@ -14138,10 +14212,10 @@
       "fast-deep-equal": "3.1.3"
     },
     "codex_mcp": {
-      "@playwright/mcp": "0.0.83",
-      "@upstash/context7-mcp": "4.4.4"
+      "@playwright/mcp": "0.0.86",
+      "@upstash/context7-mcp": "4.9.1"
     },
-    "ponytail": "5.3.2",
+    "ponytail": "5.3.3",
     "plugin_api": "1.17.11",
     "python": ">=3.11",
     "node": ">=22",
@@ -14201,6 +14275,12 @@
       "minimalist-ui",
       "no-ai-slop",
       "pick-ui-library",
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review",
       "prototype",
       "redesign-existing-projects",
       "research",
@@ -14216,11 +14296,11 @@
       "wayfinder",
       "writing-for-agents"
     ],
-    "expected_skills": 44,
+    "expected_skills": 50,
     "deployment": "physical-files",
     "native_routing_tested": false
   },
-  "active_core_skills": 44,
+  "active_core_skills": 50,
   "definition_paths": [
     ".agents/skills/agent-browser/SKILL.md",
     ".agents/skills/agent-desktop/SKILL.md",
@@ -14334,6 +14414,12 @@
     ".gemini/config/skills/minimalist-ui/SKILL.md",
     ".gemini/config/skills/no-ai-slop/SKILL.md",
     ".gemini/config/skills/pick-ui-library/SKILL.md",
+    ".gemini/config/skills/ponytail-audit/SKILL.md",
+    ".gemini/config/skills/ponytail-debt/SKILL.md",
+    ".gemini/config/skills/ponytail-gain/SKILL.md",
+    ".gemini/config/skills/ponytail-help/SKILL.md",
+    ".gemini/config/skills/ponytail-review/SKILL.md",
+    ".gemini/config/skills/ponytail/SKILL.md",
     ".gemini/config/skills/prototype/SKILL.md",
     ".gemini/config/skills/redesign-existing-projects/SKILL.md",
     ".gemini/config/skills/research/SKILL.md",
@@ -14367,5 +14453,5 @@
   "optional_project_checkouts": {
     "ringkas": "$HOME/Projects/RINGKAS; project source/data are not included"
   },
-  "snapshot_id": "29fcedff94ea1f65f8249334f4647474b28804f1312c2f7bf5ca9f01a7762853"
+  "snapshot_id": "09e35824da1d4f581026dce17bb215e297e172ff65c769b67f1a304051526a75"
 }

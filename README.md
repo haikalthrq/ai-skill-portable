@@ -2,7 +2,7 @@
 
 Back up and restore skills for Codex, OpenCode and Google Antigravity, plus the existing Codex/OpenCode plugins and MCP connections. The snapshot keeps customized instructions, scripts, datasets, licenses and routing descriptions. `scripts/claude_port.py` additionally builds Claude Code and Claude app copies of the portable skills (see [Use Claude](#use-claude)).
 
-The snapshot contains 44 unique active core skills. Antigravity receives those 44 skills as physical directories. Codex has 50 portable skills (the core set and six Ponytail skills); OpenCode has 51 skill names (the core set, Ponytail and one built-in). Codex supplies its own system skills and account-managed OpenAI plugins. The retired `caveman`, `officecli` and `graphify` skills are excluded, and `backup` keeps them out of future captures.
+The snapshot contains 44 unique active core skills plus six Ponytail skills (50 portable skills total). Antigravity, Codex and Claude Code all receive all 50 portable skills; OpenCode has 51 skill names (the 50 portable skills plus one built-in). Codex supplies its own system skills and account-managed OpenAI plugins. The retired `caveman`, `officecli` and `graphify` skills are excluded, and `backup` keeps them out of future captures.
 
 ## Install with an agent
 
@@ -24,12 +24,13 @@ Report what passed and what remains blocked.
 | Component | Version |
 |---|---|
 | OpenCode | 1.18.35 |
-| Ponytail | 5.3.2, all six skills |
-| ECC Universal | 2.2.3, memory code and required JavaScript dependencies |
-| Context7 MCP | 4.4.4 |
-| Playwright MCP | 0.0.83 |
-| Agent Browser | 0.38.2 |
-| Agent Desktop | 1.1.0 |
+| Ponytail | 5.3.3, all six skills |
+| ECC Universal | 2.2.3, memory code, required JS dependencies, and Antigravity/Claude hooks |
+| Context7 MCP | 4.9.1 |
+| Playwright MCP | 0.0.86 |
+| Agent Browser | 0.45.0 |
+| Agent Desktop | 1.4.0 |
+| Impeccable | 3.9.1 (pinned pure-markdown workflow; v4 binary engine not used) |
 | UI UX Pro Max CLI | 2.15.0 |
 
 Bootstrap uses captured Ponytail files and locked npm packages. It leaves existing skill versions intact. The Codex `portable` profile includes ECC Memory Vault, Context7, Playwright and model preferences. OpenCode uses its captured configuration and a separate data directory. Restore writes Antigravity files through the same rollback journal.
@@ -56,13 +57,13 @@ Pass `--home` for an alternate home and place `--repo` before the action when se
 
 Install the Antigravity App or IDE, then run the migration above. Current snapshots always include its target; `--antigravity` requires that target explicitly. Bootstrap also accepts `--antigravity` to check that the snapshot includes it. It does not install Antigravity itself.
 
-Global skills live at `~/.gemini/config/skills/<skill>/SKILL.md`. Every restored skill is a physical directory, including its scripts and references. Windows Antigravity does not follow NTFS junctions/reparse points, so this target never uses junctions or symlinks on any OS. An existing linked target blocks restore; preserve it and resolve the reported path before retrying. `--replace` does not bypass this check.
+Global skills live at `~/.gemini/config/skills/<skill>/SKILL.md` (50 skills, including the six Ponytail skills). Restore also deploys `~/.gemini/GEMINI.md`, ECC Memory Vault lifecycle hooks (`~/.gemini/config/hooks.json` + `~/.gemini/config/hooks/ecc-vault-hook.mjs`), and a sanitized MCP template at `~/.gemini/config/portable.mcp_config.json` (which can be merged into `~/.gemini/config/mcp_config.json` with `CONTEXT7_API_KEY` set locally). Every restored skill is a physical directory, including its scripts and references. Windows Antigravity does not follow NTFS junctions/reparse points, so this target never uses junctions or symlinks on any OS. An existing linked target blocks restore; preserve it and resolve the reported path before retrying. `--replace` does not bypass this check.
 
 Start a new Antigravity conversation after restore. It reads skill names and descriptions from frontmatter and automatically loads relevant instructions for your prompt. You can also use `/<skill-name>`. See [Google's skill documentation](https://antigravity.google/docs/skills?tab=ide). This target covers the App/IDE global directory; the separate Antigravity CLI has a different global path.
 
 ### Use Claude
 
-Restore already gives Claude Code part of this environment: it writes `~/.claude/CLAUDE.md`, a native `impeccable` copy and 18 `~/.claude/skills/<skill>` links that point at the original `~/.agents/skills/<skill>` folders. Those are the unmodified Codex/OpenCode skills.
+Restore already gives Claude Code part of this environment: it writes `~/.claude/CLAUDE.md`, the ECC Memory Vault lifecycle hook (`~/.claude/hooks/ecc-vault-hook.mjs` + `~/.claude/portable.hooks.json` snippet for `settings.json`), a native `impeccable` copy and 18 `~/.claude/skills/<skill>` links that point at the original `~/.agents/skills/<skill>` folders. Those are the unmodified Codex/OpenCode skills.
 
 `scripts/claude_port.py` builds Claude-compatible copies of all 50 portable skills straight from the snapshot. It reads only `snapshot/` and writes nothing outside the output folder:
 
@@ -79,7 +80,7 @@ Skills that call a runtime still need it: Node.js for `impeccable`, Python 3 for
 
 ### Desktop automation
 
-Bootstrap installs the pinned Agent Desktop CLI. Put the runtime directory on PATH so Codex, OpenCode and Antigravity can call it from the shared skill. Codex prefers it for Windows desktop tasks and keeps native browser tools for browser verification. Version 1.1.0 integrates through the CLI.
+Bootstrap installs the pinned Agent Desktop CLI. Put the runtime directory on PATH so Codex, OpenCode and Antigravity can call it from the shared skill. Codex and Antigravity prefer it for Windows desktop tasks and keep native browser tools for browser verification. Version 1.4.0 integrates through the CLI.
 
 ### Start Codex
 

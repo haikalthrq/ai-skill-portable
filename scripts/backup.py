@@ -91,6 +91,33 @@ def codex_profile(home):
     tomllib.loads(text)
     return text.encode(), secrets, required, source
 
+
+def antigravity_mcp_profile(home):
+    """Publish a sanitized Antigravity MCP template without secrets or machine-local servers."""
+    source = home / '.gemini/config/mcp_config.json'
+    if not source.is_file():
+        source = home / '.gemini/config/portable.mcp_config.json'
+    if not source.is_file():
+        return None, None
+    payload = {
+        'mcpServers': {
+            'ecc-memory-vault': {
+                'command': 'node',
+                'args': [TOKEN + '/.agents/skills/cross-harness-handoff/scripts/memory-mcp.mjs'],
+                'env': {'ECC_MEMORY_HARNESS': 'antigravity'},
+            },
+            'playwright': {
+                'command': 'node',
+                'args': [TOKEN + '/.local/share/codex-mcp/node_modules/@playwright/mcp/cli.js', '--isolated'],
+            },
+            'context7': {
+                'command': 'node',
+                'args': [TOKEN + '/.local/share/codex-mcp/node_modules/@upstash/context7-mcp/dist/index.js', '--api-key', '{env:CONTEXT7_API_KEY}'],
+            },
+        }
+    }
+    return (json.dumps(payload, indent=2) + '\n').encode('utf-8'), source
+
 def capture(home, repo):
     home = home.resolve()
     work = repo / '.work'
@@ -237,7 +264,7 @@ def capture(home, repo):
                 tree(source, root)
     for relative in SAFE_FILES:
         source = home / relative
-        if not source.is_file() or relative in configs or relative in {'.config/cross-harness-memory/runtime.json', '.codex/portable.config.toml'}:
+        if not source.is_file() or relative in configs or relative in {'.config/cross-harness-memory/runtime.json', '.codex/portable.config.toml', '.gemini/config/portable.mcp_config.json'}:
             continue
         if relative == '.agents/.skill-lock.json':
             metadata = json.loads(source.read_text())
@@ -254,6 +281,10 @@ def capture(home, repo):
             add(source, relative)
     add(codex_source, '.codex/portable.config.toml', profile,
         ['sanitized-config', 'codex-portable-profile', 'portable-mcp-command'])
+    agy_mcp_payload, agy_mcp_source = antigravity_mcp_profile(home)
+    if agy_mcp_payload is not None:
+        add(agy_mcp_source, '.gemini/config/portable.mcp_config.json', agy_mcp_payload,
+            ['sanitized-config', 'portable-mcp-command'])
     # The preserved upstream copy links to this companion relative to references/.
     # Keep both original files intact, and supply its missing companion on restore.
     recipe = home / '.agents/skills/animate/RECIPES.md'
