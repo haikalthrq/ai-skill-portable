@@ -345,5 +345,13 @@ class MigrationTests(unittest.TestCase):
         self.assertTrue(rollback(self.home, result['transaction'], apply=True)['ok'])
         self.assertEqual(path.read_bytes(), b'old user work')
 
+    def test_portable_bytes_preserves_json_escaped_quotes(self):
+        home = Path('/home/example')
+        raw = json.dumps({'command': f'node "{home}/.gemini/config/hooks/ecc-vault-hook.mjs" session-start'}).encode()
+        rebased, transforms = portable_bytes(raw, home)
+        self.assertIn('home-rebase', transforms)
+        parsed = structured_asset(rebased, '.json')
+        self.assertEqual(parsed['command'], 'node "__PORTABLE_HOME__/.gemini/config/hooks/ecc-vault-hook.mjs" session-start')
+
 if __name__ == '__main__':
     unittest.main()

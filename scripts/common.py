@@ -116,7 +116,12 @@ def portable_bytes(data, home):
             changed.append('home-rebase')
     # Normalise remaining separators inside rebased path segments, including JSON escapes.
     def clean(match):
-        return match.group(0).replace('\\\\', '/').replace('\\', '/')
+        segment = match.group(0)
+        # Keep an odd trailing backslash intact when it escapes a following quote (e.g. JSON \").
+        trailing = '\\' if (len(segment) - len(segment.rstrip('\\'))) % 2 == 1 else ''
+        if trailing:
+            segment = segment[:-1]
+        return segment.replace('\\\\', '/').replace('\\', '/') + trailing
     text = re.sub(TOKEN + r'[^\n\r"\'<>`]*', clean, text)
     return text.encode('utf-8'), sorted(set(changed))
 

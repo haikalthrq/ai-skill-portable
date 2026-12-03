@@ -79,10 +79,11 @@ def integration(repo, native=False, tools=False):
                 runtime_env = isolated_env(home)
                 report['runtime_versions'] = {name: command([name, '--version'], env=runtime_env, timeout=60).stdout.strip()
                     for name in ['opencode', 'agent-browser', 'uipro']}
-                assert report['runtime_versions']['opencode'] == '1.18.35'
-                assert '0.38.2' in report['runtime_versions']['agent-browser']
-                assert '2.15.0' in report['runtime_versions']['uipro']
-                desktop_version = load_snapshot(repo)[0]['dependencies']['installed_tools'].get('agent-desktop')
+                expected_tools = load_snapshot(repo)[0]['dependencies']['installed_tools']
+                assert report['runtime_versions']['opencode'] == expected_tools['opencode-ai']
+                assert expected_tools['agent-browser'] in report['runtime_versions']['agent-browser']
+                assert expected_tools['ui-ux-pro-max-cli'] in report['runtime_versions']['uipro']
+                desktop_version = expected_tools.get('agent-desktop')
                 if desktop_version:
                     cli = home / '.local/share/opencode-portable/tools/node_modules/.bin' / (
                         'agent-desktop.cmd' if os.name == 'nt' else 'agent-desktop')

@@ -1,7 +1,7 @@
 {
   "platform": "Linux",
-  "python": "3.11.2",
-  "snapshot_id": "26d61c3eaa13f4bbff8f584bc4b7e77d2ac87413cfa70702e380e413af3de293",
+  "python": "3.13.5",
+  "snapshot_id": "12a2c63179dcff660dbc44e6025b76e1ee0e9edf6e3a075bbf7bfd7a5bd2faf4",
   "checks": {
     "two_read_only_previews": true,
     "antigravity_physical_files_and_frontmatter": true,
@@ -14,29 +14,31 @@
     "pinned_runtime_bootstrap_idempotence": true,
     "fresh_native_discovery_and_bodies": true,
     "one_command_migration": true,
+    "codex_profile_skills_and_mcp_discovery": true,
     "restored_environment_can_be_backed_up_idempotently": true,
-    "full_snapshot_rollback_idempotence": true
+    "full_snapshot_rollback_idempotence": true,
+    "original_source_files_unchanged": 1395
   },
   "ok": true,
   "restore": {
-    "files": 1372,
+    "files": 1395,
     "aliases": 38,
     "expected_skills": 51,
-    "unique_blobs": 915,
+    "unique_blobs": 921,
     "broken_local_links": []
   },
   "antigravity": {
     "ok": true,
-    "expected_skills": 44,
-    "physical_skills_verified": 44,
+    "expected_skills": 50,
+    "physical_skills_verified": 50,
     "errors": [],
     "native_routing_tested": false
   },
   "runtime_versions": {
-    "opencode": "1.18.35",
-    "agent-browser": "agent-browser 0.38.2",
+    "opencode": "1.19.6",
+    "agent-browser": "agent-browser 0.45.0",
     "uipro": "2.15.0",
-    "agent-desktop": "1.1.0"
+    "agent-desktop": "1.4.0"
   },
   "native": {
     "native_discovery_count": 51,
@@ -47,7 +49,18 @@
     "native_paths_isolated": true
   },
   "codex": {
-    "checked": false,
-    "reason": "Codex CLI is not installed on this host"
+    "ok": true,
+    "expected_portable_skills": 50,
+    "portable_skills_found": 50,
+    "missing": [],
+    "loader_error_count": 0,
+    "cli_profile_validated": true,
+    "mcp_tool_counts": {
+      "ecc-memory-vault": 4,
+      "context7": 2,
+      "playwright": 25
+    },
+    "provider_authentication_used": false,
+    "hook_trust_granted": false
   }
 }

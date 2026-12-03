@@ -1,6 +1,6 @@
 {
-  "snapshot_id": "29fcedff94ea1f65f8249334f4647474b28804f1312c2f7bf5ca9f01a7762853",
-  "created_utc": "2026-11-04T08:01:32.428743+00:00",
+  "snapshot_id": "12a2c63179dcff660dbc44e6025b76e1ee0e9edf6e3a075bbf7bfd7a5bd2faf4",
+  "created_utc": "2026-12-03T07:10:32.627332+00:00",
   "codex": {
     "profile": "portable",
     "mcp_servers": [
@@ -45,6 +45,12 @@
       "minimalist-ui",
       "no-ai-slop",
       "pick-ui-library",
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review",
       "prototype",
       "redesign-existing-projects",
       "research",
@@ -60,7 +66,7 @@
       "wayfinder",
       "writing-for-agents"
     ],
-    "expected_skills": 44,
+    "expected_skills": 50,
     "deployment": "physical-files",
     "native_routing_tested": false
   },
@@ -69,7 +75,7 @@
     "opencode",
     "antigravity"
   ],
-  "active_core_skills": 44,
+  "active_core_skills": 50,
   "discoverable_skills": 51,
   "builtin_skills": [
     "customize-opencode"
@@ -86,7 +92,7 @@
     },
     {
       "name": "agent-desktop",
-      "description": "Operate desktop applications on macOS, Windows and Linux through native accessibility trees, using the agent-desktop CLI. Use when an AI agent must see or act on a desktop GUI: click buttons, fill forms, read UI state, navigate menus, toggle checkboxes, scroll, drag, type text, press shortcuts, take screenshots, manage windows, use the clipboard, launch or close apps, read notifications. Triggers on: \"click button\", \"fill form\", \"open app\", \"read UI\", \"computer use\", \"operate desktop\", \"accessibility tree\", \"snapshot app\", \"type into field\", \"navigate menu\", \"toggle checkbox\", \"take screenshot\", \"desktop automation\", \"agent-desktop\", or any desktop GUI task on macOS, Windows or Linux.\n",
+      "description": "Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. Use for desktop GUI tasks: observe controls, click, edit fields, navigate menus, manage windows, launch apps, or read notifications.\n",
       "definition_paths": [
         ".agents/skills/agent-desktop/SKILL.md",
         ".gemini/config/skills/agent-desktop/SKILL.md"
@@ -352,6 +358,7 @@
       "name": "ponytail",
       "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail/SKILL.md",
         ".local/share/ponytail/skills/ponytail/SKILL.md"
       ]
     },
@@ -359,6 +366,7 @@
       "name": "ponytail-audit",
       "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail-audit/SKILL.md",
         ".local/share/ponytail/skills/ponytail-audit/SKILL.md"
       ]
     },
@@ -366,6 +374,7 @@
       "name": "ponytail-debt",
       "description": "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for \"ponytail debt\", \"what did ponytail defer\", \"list the shortcuts\", /ponytail-debt.\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail-debt/SKILL.md",
         ".local/share/ponytail/skills/ponytail-debt/SKILL.md"
       ]
     },
@@ -373,6 +382,7 @@
       "name": "ponytail-gain",
       "description": "Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, \"what does ponytail save\", \"ponytail impact\".\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail-gain/SKILL.md",
         ".local/share/ponytail/skills/ponytail-gain/SKILL.md"
       ]
     },
@@ -380,6 +390,7 @@
       "name": "ponytail-help",
       "description": "Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, \"ponytail help\", \"how do I use ponytail\".\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail-help/SKILL.md",
         ".local/share/ponytail/skills/ponytail-help/SKILL.md"
       ]
     },
@@ -387,6 +398,7 @@
       "name": "ponytail-review",
       "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.\n",
       "definition_paths": [
+        ".gemini/config/skills/ponytail-review/SKILL.md",
         ".local/share/ponytail/skills/ponytail-review/SKILL.md"
       ]
     },
@@ -517,32 +529,30 @@
       ]
     }
   ],
-  "definition_paths": 136,
+  "definition_paths": 142,
   "directory_aliases": 38,
-  "logical_files": 1360,
-  "unique_content_blobs": 903,
-  "logical_bytes": 19871156,
-  "stored_blob_bytes": 9787764,
+  "logical_files": 1395,
+  "unique_content_blobs": 921,
+  "logical_bytes": 20275662,
+  "stored_blob_bytes": 9994822,
   "portability_transform_counts": {
     "retired-skills-removed": 1,
-    "retired-tool-removed": 4,
+    "home-rebase": 6,
     "codex-portable-profile": 1,
-    "portable-mcp-command": 2,
-    "sanitized-config": 3,
+    "portable-mcp-command": 3,
+    "sanitized-config": 4,
     "vendored-runtime-path": 1,
     "explicit-global-discovery": 1,
-    "home-rebase": 4,
     "merged-native-plugins": 1,
-    "antigravity-physical-copy": 170,
     "portable-plugin-paths": 1
   },
   "dependencies": {
     "installed_tools": {
-      "opencode-ai": "1.18.35",
-      "agent-browser": "0.38.2",
+      "opencode-ai": "1.19.6",
+      "agent-browser": "0.45.0",
+      "agent-desktop": "1.4.0",
       "ui-ux-pro-max-cli": "2.15.0",
-      "ecc-universal": "2.2.3",
-      "agent-desktop": "1.1.0"
+      "ecc-universal": "2.2.3"
     },
     "vendored_ecc_dependencies": {
       "ajv": "8.20.0",
@@ -552,11 +562,11 @@
       "fast-deep-equal": "3.1.3"
     },
     "codex_mcp": {
-      "@playwright/mcp": "0.0.83",
-      "@upstash/context7-mcp": "4.4.4"
+      "@playwright/mcp": "0.0.86",
+      "@upstash/context7-mcp": "4.9.2"
     },
-    "ponytail": "5.3.2",
-    "plugin_api": "1.17.11",
+    "ponytail": "5.3.3",
+    "plugin_api": "1.19.6",
     "python": ">=3.11",
     "node": ">=22",
     "optional_tools": {

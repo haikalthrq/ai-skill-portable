@@ -23,15 +23,15 @@ Report what passed and what remains blocked.
 
 | Component | Version |
 |---|---|
-| OpenCode | 1.18.35 |
-| Ponytail | 5.3.3, all six skills |
+| OpenCode | 1.19.6 |
+| Ponytail | 5.3.3 (hooks @ `ebd8654c`), all six skills |
 | ECC Universal | 2.2.3, memory code, required JS dependencies, and Antigravity/Claude hooks |
-| Context7 MCP | 4.9.1 |
+| Context7 MCP | 4.9.2 |
 | Playwright MCP | 0.0.86 |
 | Agent Browser | 0.45.0 |
 | Agent Desktop | 1.4.0 |
 | Impeccable | 3.9.1 (pinned pure-markdown workflow; v4 binary engine not used) |
-| UI UX Pro Max CLI | 2.15.0 |
+| UI UX Pro Max CLI | 2.15.0 (dataset/scripts synced to `9ef93c0d`) |
 
 Bootstrap uses captured Ponytail files and locked npm packages. It leaves existing skill versions intact. The Codex `portable` profile includes ECC Memory Vault, Context7, Playwright and model preferences. OpenCode uses its captured configuration and a separate data directory. Restore writes Antigravity files through the same rollback journal.
 
@@ -127,7 +127,7 @@ python3 scripts/codex_verify.py --home "/absolute/target/home"
 
 Use your target's absolute path. The first command checks OpenCode discovery plus Antigravity's physical files, frontmatter and hashes. Antigravity checks also run automatically for snapshots that include it. The second checks the Codex profile, skills and MCP tools. These checks do not test live documentation queries, browser launch, provider login or Antigravity's native scanner and model routing.
 
-Compare the snapshot ID in the [inventory](reports/inventory.json) with each integration report. Reports from earlier snapshots, including model-driven routing evidence, are historical. Right now that applies to `linux-integration.json`, `windows-integration.json`, `restored-routing.json` and `review-summary.json`: each names an earlier snapshot, so they predate the Graphify removal and need a rerun on real machines to refresh. `secret-scan.json` and `inventory.json` match the current snapshot.
+Compare the snapshot ID in the [inventory](reports/inventory.json) with each integration report. Reports from earlier snapshots, including model-driven routing evidence, are historical. Right now that applies to `windows-integration.json`, `restored-routing.json` and `review-summary.json`: each names an earlier snapshot and needs a rerun on real machines to refresh. `linux-integration.json`, `secret-scan.json` and `inventory.json` match the current snapshot.
 
 ECC requires the current Git root as `workspaceRoot` and binds each MCP process to one repository. Context7 uses a remote server in OpenCode and a pinned local runtime in Codex. The DCG runtime requires separate setup. Optional RINGKAS references point to `$HOME/Projects/RINGKAS`, which you must clone separately.
 

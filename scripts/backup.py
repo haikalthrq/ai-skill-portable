@@ -383,7 +383,7 @@ def capture(home, repo):
         'dependencies': {'installed_tools': tool_versions, 'vendored_ecc_dependencies': packages,
             'codex_mcp': json.loads((home / '.local/share/codex-mcp/package.json').read_text())['dependencies'],
             'ponytail': json.loads((home / '.local/share/ponytail/package.json').read_text())['version'],
-            'plugin_api': '1.17.11', 'python': '>=3.11', 'node': '>=22',
+            'plugin_api': '1.19.6', 'python': '>=3.11', 'node': '>=22',
             'optional_tools': {'dcg': '0.6.7'}},
         'portability_adaptations': ['home prefixes rebased at restore', 'ECC memory code/dependencies vendored without full pack registration',
             'MCP credentials replaced by environment references', 'native plugin paths resolved',
